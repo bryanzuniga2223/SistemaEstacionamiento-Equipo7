@@ -1,0 +1,20 @@
+CONDUCTOR|MEIV010917MJCNBLA0|Valeria|Mendoza Ibarra|3322003269|valeria.mendoza@correo.mx|Visitante General|LIC-20793|2026-01-09
+CONDUCTOR|RAOG610314MJCMRD08|Guadalupe|Ramírez Ortega|3322003105|guadalupe.ramirez@correo.mx|Discapacidad / Adulto Mayor|LIC-20341|2025-08-11
+CONDUCTOR|EAPJ500819HJCSDQ09|Joaquín|Estrada Padilla|3322003474|joaquin.estrada@correo.mx|Discapacidad / Adulto Mayor|LIC-21358|2026-04-28
+CONDUCTOR|TONA921105MJCRVL05|Alejandra|Torres Navarro|3322003187|alejandra.torres@correo.mx|Pensión / Abonado Preferente|LIC-20567|2025-10-20
+CONDUCTOR|QUSG710109HJCNLR06|Gerardo|Quintero Solís|3322003720|gerardo.quintero@correo.mx|Visitante General|LIC-22036|2026-08-26
+CONDUCTOR|CAVR660625HJCRLL01|Raúl|Cárdenas Villalobos|3322003392|raul.cardenas@correo.mx|Visitante General|LIC-21132|2026-03-15
+CONDUCTOR|MESH840722HJCDLC02|Héctor|Medina Salazar|3322003146|hector.medina@correo.mx|Pensión / Abonado Preferente|LIC-20454|2025-09-03
+CONDUCTOR|VAMR591221MJCLCC02|Rocío|Valencia Macías|3322003597|rocio.valencia@correo.mx|Discapacidad / Adulto Mayor|LIC-21697|2026-06-30
+CONDUCTOR|GATF860912HJCLPR06|Fernando|Gallegos Tapia|3322003884|fernando.gallegos@correo.mx|Visitante General|LIC-22488|2026-11-10
+CONDUCTOR|SARE790408HJCNYM07|Emilio|Sandoval Reyes|3322003310|emilio.sandoval@correo.mx|Visitante General|LIC-20906|2026-02-02
+CONDUCTOR|GUCA550130HJCZRR00|Arturo|Guzmán Cervantes|3322003228|arturo.guzman@correo.mx|Discapacidad / Adulto Mayor|LIC-20680|2025-11-14
+CONDUCTOR|NACA481116HJCVNL01|Alfredo|Nava Contreras|3322003802|alfredo.nava@correo.mx|Discapacidad / Adulto Mayor|LIC-22262|2026-10-01
+CONDUCTOR|AURL751028MJCGBT08|Leticia|Aguilar Robles|3322003515|leticia.aguilar@correo.mx|Pensión / Abonado Preferente|LIC-21471|2026-05-19
+CONDUCTOR|LOFP881202MJCZNT06|Patricia|Lozano Fuentes|3322003351|patricia.lozano@correo.mx|Pensión / Abonado Preferente|LIC-21019|2026-02-27
+CONDUCTOR|BERD990303HJCCNG07|Diego|Becerra Rangel|3322003638|diego.becerra@correo.mx|Visitante General|LIC-21810|2026-07-17
+CONDUCTOR|OOBX030211MJCRRMA0|Ximena|Orozco Barajas|3322003433|ximena.orozco@correo.mx|Visitante General|LIC-21245|2026-04-06
+CONDUCTOR|ROCD000424MJCSHNA1|Daniela|Rosales Chávez|3322003843|daniela.rosales@correo.mx|Pensión / Abonado Preferente|LIC-22375|2026-10-22
+CONDUCTOR|PADI950506HJCCLV03|Iván|Pacheco Delgado|3322003556|ivan.pacheco@correo.mx|Visitante General|LIC-21584|2026-06-08
+CONDUCTOR|VEMK900630MJCLRR00|Karla|Velázquez Murillo|3322003761|karla.velazquez@correo.mx|Visitante General|LIC-22149|2026-09-14
+CONDUCTOR|ZUEM830814MJCXSN00|Mónica|Zúñiga Esparza|3322003679|monica.zuniga@correo.mx|Pensión / Abonado Preferente|LIC-21923|2026-08-05
