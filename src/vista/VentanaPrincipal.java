@@ -1125,6 +1125,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private PanelGrafoCanvas canvasGrafo;
     private String curpArbolActual = "";
     private int contadorMovimiento = 1;
+    private javax.swing.Timer timerRecorrido;
 
     private void inicializarBackend() {
 
@@ -1190,6 +1191,44 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         if (fin < 0) fin = t.length();
         area.requestFocusInWindow();
         area.select(inicio, fin);
+    }
+
+    // Recorrido ciclico animado: revela un elemento a la vez (cada 160 ms) y
+    // resalta el ultimo mostrado con el resaltar() que ya existia. Al terminar
+    // deja exactamente el mismo texto que recorrer(). Solo codigo: no toca
+    // el .form, no crea componentes nuevos ni cambia tamanos.
+    private <T extends Comparable<T>> void animarRecorrido(ListaCircularOrdenada<T> lista, javax.swing.JTextArea area, Class<T> clase) {
+        if (timerRecorrido != null) timerRecorrido.stop();
+        lista.reiniciarCursor();
+        if (lista.vacia()) {
+            mostrar(area, lista.recorrer());
+            ok("Ciclo: 0 (lista vacia)");
+            return;
+        }
+        T[] arr = lista.toArreglo(clase);
+        final int total = arr.length;
+        final int[] paso = {0};
+        area.setText("");
+        lblEstado.setText("Recorriendo: 0 de " + total + "...");
+        timerRecorrido = new javax.swing.Timer(160, e -> {
+            paso[0]++;
+            StringBuilder sb = new StringBuilder();
+            sb.append("Recorrido ciclico: ").append(paso[0]).append(" de ").append(total).append("\n");
+            for (int i = 0; i < paso[0]; i++) {
+                sb.append(i + 1).append(". ").append(arr[i].toString()).append("\n");
+            }
+            if (paso[0] < total) {
+                sb.append("...\n");
+                area.setText(sb.toString());
+                lblEstado.setText("Recorriendo: " + paso[0] + " de " + total + "...");
+                resaltar(area, paso[0] + 1);
+            } else {
+                ((javax.swing.Timer) e.getSource()).stop();
+                mostrar(area, lista.recorrer());
+                ok("Ciclo: " + total);
+            }
+        });
+        timerRecorrido.start();
     }
 
     private double redondear(double v) {
@@ -1423,7 +1462,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnBuscarOperador.addActionListener(e -> buscarOperadorForm());
         btnModificarOperador.addActionListener(e -> modificarOperador());
         btnEliminarOperador.addActionListener(e -> eliminarOperador());
-        btnRecorrerOperador.addActionListener(e -> { listaOperadores.reiniciarCursor(); mostrar(txtAreaOperadores, listaOperadores.recorrer()); ok("Ciclo: " + listaOperadores.tam()); });
+        btnRecorrerOperador.addActionListener(e -> animarRecorrido(listaOperadores, txtAreaOperadores, Operador.class));
         btnAnteriorOperador.addActionListener(e -> navegarOperador(false));
         btnSiguienteOperador.addActionListener(e -> navegarOperador(true));
         btnLimpiarOperador.addActionListener(e -> limpiarOperador());
@@ -1432,7 +1471,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnBuscarConductor.addActionListener(e -> buscarConductorForm());
         btnModificarConductor.addActionListener(e -> modificarConductor());
         btnEliminarConductor.addActionListener(e -> eliminarConductor());
-        btnRecorrerConductor.addActionListener(e -> { listaConductores.reiniciarCursor(); mostrar(txtAreaConductores, listaConductores.recorrer()); ok("Ciclo: " + listaConductores.tam()); });
+        btnRecorrerConductor.addActionListener(e -> animarRecorrido(listaConductores, txtAreaConductores, Conductor.class));
         btnAnteriorConductor.addActionListener(e -> navegarConductor(false));
         btnSiguienteConductor.addActionListener(e -> navegarConductor(true));
         btnLimpiarConductor.addActionListener(e -> limpiarConductor());
@@ -1442,7 +1481,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnBuscarBoleto.addActionListener(e -> buscarBoletoForm());
         btnModificarBoleto.addActionListener(e -> modificarBoleto());
         btnEliminarBoleto.addActionListener(e -> eliminarBoleto());
-        btnRecorrerBoletos.addActionListener(e -> { listaBoletos.reiniciarCursor(); mostrar(txtAreaBoletos, listaBoletos.recorrer()); ok("Ciclo: " + listaBoletos.tam()); });
+        btnRecorrerBoletos.addActionListener(e -> animarRecorrido(listaBoletos, txtAreaBoletos, BoletoEstacionamiento.class));
         btnAnteriorBoleto.addActionListener(e -> navegarBoleto(false));
         btnSiguienteBoleto.addActionListener(e -> navegarBoleto(true));
         cmbModalidad.addActionListener(e -> aplicarModalidad());
@@ -1462,7 +1501,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnRevertirUltimo.addActionListener(e -> revertirUltimo());
         btnPeekPila.addActionListener(e -> peekPila());
         btnBuscarMovimiento.addActionListener(e -> buscarMovimientoForm());
-        btnRecorrerMovimientos.addActionListener(e -> { listaMovimientos.reiniciarCursor(); mostrar(txtAreaMovimientos, listaMovimientos.recorrer()); ok("Ciclo: " + listaMovimientos.tam()); });
+        btnRecorrerMovimientos.addActionListener(e -> animarRecorrido(listaMovimientos, txtAreaMovimientos, MovimientoEstacionamiento.class));
         btnEliminarMovimiento.addActionListener(e -> eliminarMovimiento());
         btnAnteriorMovimiento.addActionListener(e -> navegarMovimiento(false));
         btnSiguienteMovimiento.addActionListener(e -> navegarMovimiento(true));
